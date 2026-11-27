@@ -18,3 +18,10 @@ Press `a` for the Android emulator, or scan the QR code with Expo Go.
 - Uncontrolled search `TextInput` with a placeholder
 - `ScrollView` with a "Shop by Category" title and intro text
 - All styles in `StyleSheet.create`, every string inside `<Text>`, screen wrapped in `SafeAreaView`
+
+### Assignment 2: interactive search + category grid
+- Search box is now controlled: `searchQuery` in `useState`, wired through `value` and `onChangeText`
+- A ✕ clear button shows only while the box has text; "Searching for: …" appears when the trimmed text isn't empty (nothing is filtered yet)
+- `src/data/categories.ts` exports a `Category` type and 6 campus categories
+- `src/components/CategoryCard.tsx` is a reusable, accessible `Pressable` card taking `category` and `onPress(category)`
+- Home builds a two-column `flexWrap` grid with `categories.map` (keyed by `id`); tapping a card shows an alert with its name
