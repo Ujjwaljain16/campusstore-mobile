@@ -77,11 +77,12 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   row: {
-    gap: 12,
+    justifyContent: 'space-between',
     marginBottom: 12,
   },
+  // A fixed width (not flex: 1) keeps a lone last card half-width on odd counts.
   cell: {
-    flex: 1,
+    width: '48%',
   },
   header: {
     marginBottom: 16,
