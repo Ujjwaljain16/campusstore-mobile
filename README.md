@@ -32,3 +32,10 @@ Press `a` for the Android emulator, or scan the QR code with Expo Go.
 - One dynamic screen, `src/app/category/[id].tsx`, reads `id` with `useLocalSearchParams<{ id: string }>()` and looks it up with `categories.find`
 - Tapping a category runs `router.push({ pathname: '/category/[id]', params: { id } })` instead of showing an alert
 - The header title is `category?.name ?? 'Category'`; an unknown ID such as `/category/999` shows "Category not found", and Back returns home
+
+### Assignment 4: products + reusable cards
+- `src/data/products.ts` exports a `Product` type (`id, categoryId, name, price: number, quantity, image`) and 11 campus products across 5 categories (at least 2 each); every `categoryId` matches a real `Category.id`
+- `src/components/ProductCard.tsx` takes `product` and `onAdd: (product: Product) => void` and shows the image, name (2 lines max), pack size, `₹` price and an ADD button
+- The category screen keeps only that category's items with `products.filter(p => p.categoryId === id)` and renders them in a two-column ScrollView + map
+- ADD shows a product-specific "cart is coming soon" alert; there's no cart state
+- The unknown-category screen still works
