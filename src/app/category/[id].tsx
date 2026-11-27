@@ -15,32 +15,36 @@ export default function CategoryScreen() {
     Alert.alert('Coming soon', `${product.name} — cart is coming soon!`);
   };
 
+  if (!category) {
+    return (
+      <SafeAreaView style={styles.notFound} edges={['bottom']}>
+        <Stack.Screen options={{ title: 'Category' }} />
+        <Text style={styles.notFoundIcon}>🚫</Text>
+        <Text style={styles.notFoundTitle}>Category not found</Text>
+        <Text style={styles.notFoundText}>
+          There&apos;s no category with ID &quot;{id}&quot;. Go back and pick one
+          from the home screen.
+        </Text>
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
-      <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
+      <Stack.Screen options={{ title: category.name }} />
 
-      {category ? (
-        <ScrollView contentContainerStyle={styles.list}>
-          <Text style={styles.title}>{category.name}</Text>
-          <Text style={styles.subtitle}>{categoryProducts.length} items</Text>
+      <ScrollView contentContainerStyle={styles.list}>
+        <Text style={styles.title}>{category.name}</Text>
+        <Text style={styles.subtitle}>{categoryProducts.length} items</Text>
 
-          <View style={styles.grid}>
-            {categoryProducts.map((product) => (
-              <View key={product.id} style={styles.cell}>
-                <ProductCard product={product} onAdd={handleAdd} />
-              </View>
-            ))}
-          </View>
-        </ScrollView>
-      ) : (
-        <View style={styles.centered}>
-          <Text style={styles.title}>Category not found</Text>
-          <Text style={styles.subtitle}>
-            We couldn&apos;t find a category with ID &quot;{id}&quot;. Go back and
-            pick one from the home screen.
-          </Text>
+        <View style={styles.grid}>
+          {categoryProducts.map((product) => (
+            <View key={product.id} style={styles.cell}>
+              <ProductCard product={product} onAdd={handleAdd} />
+            </View>
+          ))}
         </View>
-      )}
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -63,12 +67,6 @@ const styles = StyleSheet.create({
   cell: {
     width: '48%',
   },
-  centered: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 24,
-  },
   title: {
     fontSize: 22,
     fontWeight: '700',
@@ -78,6 +76,27 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#475569',
     marginTop: 6,
+  },
+  notFound: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+    backgroundColor: '#FEF2F2',
+  },
+  notFoundIcon: {
+    fontSize: 48,
+  },
+  notFoundTitle: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: '#991B1B',
+    marginTop: 12,
+  },
+  notFoundText: {
+    fontSize: 14,
+    color: '#7F1D1D',
     textAlign: 'center',
+    marginTop: 8,
   },
 });
