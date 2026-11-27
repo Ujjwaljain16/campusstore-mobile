@@ -1,10 +1,17 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+import CategoryCard from '@/components/CategoryCard';
+import { categories, type Category } from '@/data/categories';
 
 export default function HomeScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const trimmedQuery = searchQuery.trim();
+
+  const handleCategoryPress = (category: Category) => {
+    Alert.alert(category.name, `Opening ${category.name} soon!`);
+  };
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -53,6 +60,16 @@ export default function HomeScreen() {
             study sessions: stationery, snacks, study gear, bottles and room
             essentials, all from the campus store.
           </Text>
+        </View>
+
+        <View style={styles.grid}>
+          {categories.map((category) => (
+            <CategoryCard
+              key={category.id}
+              category={category}
+              onPress={handleCategoryPress}
+            />
+          ))}
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -136,6 +153,13 @@ const styles = StyleSheet.create({
   },
   section: {
     marginTop: 24,
+  },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: 14,
+    marginTop: 16,
   },
   sectionTitle: {
     fontSize: 20,
