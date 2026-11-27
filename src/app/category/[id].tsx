@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProductCard from '@/components/ProductCard';
@@ -33,18 +33,26 @@ export default function CategoryScreen() {
     <SafeAreaView style={styles.container} edges={['bottom']}>
       <Stack.Screen options={{ title: category.name }} />
 
-      <ScrollView contentContainerStyle={styles.list}>
-        <Text style={styles.title}>{category.name}</Text>
-        <Text style={styles.subtitle}>{categoryProducts.length} items</Text>
-
-        <View style={styles.grid}>
-          {categoryProducts.map((product) => (
-            <View key={product.id} style={styles.cell}>
-              <ProductCard product={product} onAdd={handleAdd} />
-            </View>
-          ))}
-        </View>
-      </ScrollView>
+      <FlatList
+        data={categoryProducts}
+        keyExtractor={(item) => item.id}
+        numColumns={2}
+        renderItem={({ item }) => (
+          <View style={styles.cell}>
+            <ProductCard product={item} onAdd={handleAdd} />
+          </View>
+        )}
+        columnWrapperStyle={styles.row}
+        contentContainerStyle={styles.list}
+        ListHeaderComponent={
+          <View style={styles.header}>
+            <Text style={styles.title}>{category.name}</Text>
+            <Text style={styles.count}>
+              {categoryProducts.length} {categoryProducts.length === 1 ? 'item' : 'items'}
+            </Text>
+          </View>
+        }
+      />
     </SafeAreaView>
   );
 }
@@ -57,25 +65,25 @@ const styles = StyleSheet.create({
   list: {
     padding: 16,
   },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    rowGap: 14,
-    marginTop: 16,
+  row: {
+    gap: 12,
+    marginBottom: 12,
   },
   cell: {
-    width: '48%',
+    flex: 1,
+  },
+  header: {
+    marginBottom: 16,
   },
   title: {
     fontSize: 22,
     fontWeight: '700',
     color: '#0F172A',
   },
-  subtitle: {
+  count: {
     fontSize: 14,
     color: '#475569',
-    marginTop: 6,
+    marginTop: 4,
   },
   notFound: {
     flex: 1,
