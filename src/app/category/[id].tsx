@@ -52,6 +52,16 @@ export default function CategoryScreen() {
             </Text>
           </View>
         }
+        ListEmptyComponent={
+          <View style={styles.empty}>
+            <Text style={styles.emptyIcon}>📭</Text>
+            <Text style={styles.emptyTitle}>Nothing here yet</Text>
+            <Text style={styles.emptyText}>
+              {category.name} is a real category, but the campus store hasn&apos;t
+              stocked anything in it yet. Check back soon!
+            </Text>
+          </View>
+        }
       />
     </SafeAreaView>
   );
@@ -64,6 +74,7 @@ const styles = StyleSheet.create({
   },
   list: {
     padding: 16,
+    flexGrow: 1,
   },
   row: {
     gap: 12,
@@ -84,6 +95,27 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#475569',
     marginTop: 4,
+  },
+  empty: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+  },
+  emptyIcon: {
+    fontSize: 48,
+  },
+  emptyTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#0F172A',
+    marginTop: 12,
+  },
+  emptyText: {
+    fontSize: 14,
+    color: '#475569',
+    textAlign: 'center',
+    marginTop: 6,
   },
   notFound: {
     flex: 1,
