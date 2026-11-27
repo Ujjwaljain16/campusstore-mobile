@@ -1,7 +1,11 @@
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const trimmedQuery = searchQuery.trim();
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
@@ -24,8 +28,23 @@ export default function HomeScreen() {
             style={styles.searchInput}
             placeholder="Search notebooks, snacks, bottles..."
             placeholderTextColor="#94A3B8"
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            returnKeyType="search"
           />
+          {searchQuery.length > 0 && (
+            <Pressable
+              onPress={() => setSearchQuery('')}
+              accessibilityRole="button"
+              accessibilityLabel="Clear search">
+              <Text style={styles.clearText}>✕</Text>
+            </Pressable>
+          )}
         </View>
+
+        {trimmedQuery.length > 0 && (
+          <Text style={styles.searchPreview}>Searching for: {trimmedQuery}</Text>
+        )}
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Shop by Category</Text>
@@ -103,6 +122,17 @@ const styles = StyleSheet.create({
     fontSize: 15,
     paddingVertical: 12,
     color: '#0F172A',
+  },
+  clearText: {
+    fontSize: 16,
+    color: '#64748B',
+    paddingHorizontal: 6,
+  },
+  searchPreview: {
+    fontSize: 14,
+    color: '#1E3A8A',
+    fontWeight: '600',
+    marginTop: 10,
   },
   section: {
     marginTop: 24,
