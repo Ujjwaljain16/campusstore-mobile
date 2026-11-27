@@ -26,6 +26,15 @@ export default function HomeScreen() {
             placeholderTextColor="#94A3B8"
           />
         </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Shop by Category</Text>
+          <Text style={styles.sectionText}>
+            Everything a student needs between lectures, labs and late-night
+            study sessions: stationery, snacks, study gear, bottles and room
+            essentials, all from the campus store.
+          </Text>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -94,5 +103,19 @@ const styles = StyleSheet.create({
     fontSize: 15,
     paddingVertical: 12,
     color: '#0F172A',
+  },
+  section: {
+    marginTop: 24,
+  },
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#0F172A',
+  },
+  sectionText: {
+    fontSize: 14,
+    lineHeight: 20,
+    color: '#475569',
+    marginTop: 6,
   },
 });
