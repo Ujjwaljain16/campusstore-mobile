@@ -25,3 +25,10 @@ Press `a` for the Android emulator, or scan the QR code with Expo Go.
 - `src/data/categories.ts` exports a `Category` type and 6 campus categories
 - `src/components/CategoryCard.tsx` is a reusable, accessible `Pressable` card taking `category` and `onPress(category)`
 - Home builds a two-column `flexWrap` grid with `categories.map` (keyed by `id`); tapping a card shows an alert with its name
+
+### Assignment 3: category navigation
+- Root `src/app/_layout.tsx` is now a `Stack`; `src/app/(tabs)/_layout.tsx` holds the native Home/Explore tabs
+- Home and Explore moved into the `(tabs)` route group
+- One dynamic screen, `src/app/category/[id].tsx`, reads `id` with `useLocalSearchParams<{ id: string }>()` and looks it up with `categories.find`
+- Tapping a category runs `router.push({ pathname: '/category/[id]', params: { id } })` instead of showing an alert
+- The header title is `category?.name ?? 'Category'`; an unknown ID such as `/category/999` shows "Category not found", and Back returns home
