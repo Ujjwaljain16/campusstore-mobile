@@ -45,3 +45,6 @@ example
 # claude code
 .claude/
 CLAUDE.md
+
+# ai agent instructions
+AGENTS.md
