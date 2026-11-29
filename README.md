@@ -86,9 +86,26 @@ Data: 6 categories and 11 products. Stationery, Snacks, Study Gear, Bottles and 
 | 10 | Press Back from any category | Returns to Home; the search text is still there |
 | 11 | Switch Home ↔ Explore tabs | Tabs work; no duplicate header |
 
+All 11 scenarios were run on an Android emulator (Pixel 8, Android 15) in Expo Go on 29 Nov 2026, and all passed.
+
 ## Screenshots
 
-Screenshots go in `docs/screenshots/`.
+Each pair was taken with that assignment's tag checked out, so it shows the app exactly as submitted.
+
+| Assignment 1 | | Assignment 2 | |
+|---|---|---|---|
+| <img src="docs/screenshots/a1-home.png" width="180"> | <img src="docs/screenshots/a1-search-typed.png" width="180"> | <img src="docs/screenshots/a2-search-preview.png" width="180"> | <img src="docs/screenshots/a2-category-alert.png" width="180"> |
+| Static home | Uncontrolled search | Controlled search + preview | Category tap alert |
+
+| Assignment 3 | | Assignment 4 | |
+|---|---|---|---|
+| <img src="docs/screenshots/a3-category.png" width="180"> | <img src="docs/screenshots/a3-not-found.png" width="180"> | <img src="docs/screenshots/a4-products.png" width="180"> | <img src="docs/screenshots/a4-add-alert.png" width="180"> |
+| `/category/stationery` | `/category/999` | Filtered products | ADD alert |
+
+| Assignment 5 | | | Explore tab |
+|---|---|---|---|
+| <img src="docs/screenshots/a5-flatlist.png" width="180"> | <img src="docs/screenshots/a5-empty.png" width="180"> | <img src="docs/screenshots/a5-not-found.png" width="180"> | <img src="docs/screenshots/explore-tab.png" width="180"> |
+| 2-column FlatList | Empty category | Unknown ID | Campus info |
 
 ## Milestones
 
